@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Athena Technologies Ltd.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0a0c0f;
+      --surface: #111418;
+      --surface2: #181c22;
+      --border: rgba(255,255,255,0.07);
+      --gold: #c9a84c;
+      --gold-light: #e2c47a;
+      --text: #e8e4db;
+      --muted: #7a7d85;
+      --accent: #2a3a2e;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Lato', sans-serif;
+      font-weight: 300;
+      font-size: 15px;
+      line-height: 1.75;
+      overflow-x: hidden;
+    }
+
+    /* ── NOISE OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.4;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.2rem 4rem;
+      background: rgba(10,12,15,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      transition: padding 0.3s;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+    }
+
+    .nav-logo-icon {
+      width: 36px; height: 36px;
+    }
+
+    .nav-logo-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    .nav-logo-sub {
+      display: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+      font-family: 'Lato', sans-serif;
+    }
+
+    .nav-links a:hover { color: var(--gold-light); }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 1.5px;
+      background: var(--text);
+      transition: all 0.3s;
+    }
+
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(10,12,15,0.97);
+      z-index: 99;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2.5rem;
+    }
+
+    .mobile-menu.open { display: flex; }
+
+    .mobile-menu a {
+      color: var(--text);
+      text-decoration: none;
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      letter-spacing: 0.04em;
+    }
+
+    .mobile-close {
+      position: absolute;
+      top: 1.5rem; right: 2rem;
+      background: none; border: none;
+      color: var(--muted);
+      font-size: 2rem;
+      cursor: pointer;
+    }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 8rem 2rem 4rem;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 50% 60%, rgba(201,168,76,0.06) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 80% 20%, rgba(42,58,46,0.2) 0%, transparent 60%);
+    }
+
+    .hero-grid-lines {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      max-width: 820px;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.2s forwards;
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 7vw, 6rem);
+      font-weight: 300;
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+      margin-bottom: 1.75rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.4s forwards;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--gold-light);
+    }
+
+    .hero-desc {
+      font-size: 0.95rem;
+      color: var(--muted);
+      max-width: 560px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.8;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.6s forwards;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.8s forwards;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.75rem 2rem;
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 1px solid;
+      transition: all 0.25s;
+      cursor: pointer;
+      font-family: 'Lato', sans-serif;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #0a0c0f;
+      font-weight: 500;
+    }
+
+    .btn-primary:hover {
+      background: var(--gold-light);
+      border-color: var(--gold-light);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border-color: rgba(255,255,255,0.2);
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .hero-divider {
+      position: absolute;
+      bottom: 3rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 1.2s forwards;
+    }
+
+    .hero-divider span {
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      animation: scrollLine 1.5s ease-in-out infinite;
+    }
+
+    @keyframes scrollLine {
+      0% { opacity: 0; transform: scaleY(0); transform-origin: top; }
+      50% { opacity: 1; transform: scaleY(1); }
+      100% { opacity: 0; transform: scaleY(1); transform-origin: bottom; }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── SECTIONS ── */
+    section { position: relative; z-index: 1; }
+
+    .section-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 6rem 2rem;
+    }
+
+    .section-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 300;
+      line-height: 1.15;
+      margin-bottom: 1.5rem;
+    }
+
+    .section-divider {
+      width: 40px;
+      height: 1px;
+      background: var(--gold);
+      margin-bottom: 2rem;
+    }
+
+    /* ── ABOUT ── */
+    #about { background: var(--surface); }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .about-text p {
+      color: var(--muted);
+      margin-bottom: 1.25rem;
+      font-size: 0.95rem;
+    }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-top: 1rem;
+    }
+
+    .stat-card {
+      border: 1px solid var(--border);
+      padding: 1.5rem;
+      background: var(--surface2);
+    }
+
+    .stat-value {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      font-weight: 300;
+      color: var(--gold-light);
+      line-height: 1;
+      margin-bottom: 0.4rem;
+    }
+
+    .stat-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* ── SERVICES ── */
+    #services { background: var(--bg); }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      margin-top: 3rem;
+    }
+
+    .service-card {
+      background: var(--surface);
+      padding: 2.5rem;
+      transition: background 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 2px;
+      height: 0;
+      background: var(--gold);
+      transition: height 0.4s ease;
+    }
+
+    .service-card:hover { background: var(--surface2); }
+    .service-card:hover::before { height: 100%; }
+
+    .service-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      font-weight: 300;
+      color: rgba(201,168,76,0.12);
+      line-height: 1;
+      margin-bottom: 1.5rem;
+    }
+
+    .service-icon {
+      width: 36px;
+      height: 36px;
+      margin-bottom: 1rem;
+      color: var(--gold);
+    }
+
+    .service-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 400;
+      margin-bottom: 0.75rem;
+      color: var(--text);
+    }
+
+    .service-desc {
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.8;
+    }
+
+    /* ── RISK DISCLOSURES ── */
+    #risk { background: var(--surface); }
+
+    .risk-intro {
+      color: var(--muted);
+      font-size: 0.9rem;
+      max-width: 640px;
+      margin-bottom: 3rem;
+    }
+
+    .risk-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .risk-item {
+      border: 1px solid var(--border);
+      padding: 1.5rem 1.75rem;
+      background: var(--surface2);
+      transition: border-color 0.2s;
+    }
+
+    .risk-item:hover { border-color: rgba(201,168,76,0.3); }
+
+    .risk-item-number {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+      text-transform: uppercase;
+    }
+
+    .risk-item-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 400;
+      margin-bottom: 0.5rem;
+    }
+
+    .risk-item-desc {
+      color: var(--muted);
+      font-size: 0.83rem;
+      line-height: 1.75;
+    }
+
+    .risk-footer-note {
+      margin-top: 2rem;
+      padding: 1.25rem 1.5rem;
+      border-left: 2px solid var(--gold);
+      background: rgba(201,168,76,0.04);
+      color: var(--muted);
+      font-size: 0.83rem;
+      font-style: italic;
+    }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--bg); }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .contact-info p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 2rem;
+      max-width: 380px;
+    }
+
+    .contact-detail {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .contact-detail-icon {
+      width: 16px;
+      height: 16px;
+      color: var(--gold);
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+
+    .contact-detail-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.25rem;
+    }
+
+    .contact-detail-value {
+      color: var(--text);
+      font-size: 0.9rem;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .form-group label {
+      font-size: 0.65rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: 'Lato', sans-serif;
+      font-size: 0.9rem;
+      padding: 0.75rem 1rem;
+      outline: none;
+      transition: border-color 0.2s;
+      width: 100%;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      border-color: var(--gold);
+    }
+
+    .form-group textarea { resize: vertical; min-height: 120px; }
+
+    .form-group select option { background: var(--surface); }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+    .form-submit {
+      margin-top: 0.5rem;
+    }
+
+    .form-note {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 0.75rem;
+    }
+
+    /* ── LEGAL (T&C / Privacy) ── */
+    #legal { background: var(--surface); }
+
+    .legal-tabs {
+      display: flex;
+      gap: 0;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 2.5rem;
+    }
+
+    .legal-tab {
+      padding: 0.75rem 2rem;
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: all 0.2s;
+      background: none;
+      border-top: none;
+      border-left: none;
+      border-right: none;
+      font-family: 'Lato', sans-serif;
+    }
+
+    .legal-tab.active {
+      color: var(--gold);
+      border-bottom-color: var(--gold);
+    }
+
+    .legal-content { display: none; }
+    .legal-content.active { display: block; }
+
+    .legal-content h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 400;
+      margin: 1.75rem 0 0.6rem;
+      color: var(--text);
+    }
+
+    .legal-content h3:first-child { margin-top: 0; }
+
+    .legal-content p {
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.85;
+      margin-bottom: 0.75rem;
+    }
+
+    .legal-content ul {
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.85;
+      padding-left: 1.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #070809;
+      border-top: 1px solid var(--border);
+      padding: 3rem 2rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 3rem;
+    }
+
+    .footer-brand .nav-logo-text {
+      font-size: 1rem;
+    }
+
+    .footer-brand p {
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin-top: 1rem;
+      max-width: 260px;
+      line-height: 1.8;
+    }
+
+    .footer-col h4 {
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+
+    .footer-col ul { list-style: none; }
+
+    .footer-col ul li { margin-bottom: 0.5rem; }
+
+    .footer-col ul li a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+      transition: color 0.2s;
+    }
+
+    .footer-col ul li a:hover { color: var(--text); }
+
+    .footer-bottom {
+      max-width: 1100px;
+      margin: 2rem auto 0;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .footer-bottom p {
+      color: var(--muted);
+      font-size: 0.75rem;
+    }
+
+    .footer-reg {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .reg-badge {
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid rgba(201,168,76,0.3);
+      padding: 0.2rem 0.6rem;
+    }
+
+    /* ── TOAST ── */
+    .toast {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      background: var(--surface2);
+      border: 1px solid var(--gold);
+      color: var(--text);
+      padding: 1rem 1.5rem;
+      font-size: 0.85rem;
+      z-index: 999;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.3s;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+
+      .about-grid,
+      .contact-grid,
+      .footer-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+
+      .services-grid { grid-template-columns: 1fr; }
+      .risk-grid { grid-template-columns: 1fr; }
+      .about-stats { grid-template-columns: 1fr 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+
+      .footer-inner { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 600px) {
+      .footer-inner { grid-template-columns: 1fr; }
+      .hero-title { font-size: 2.5rem; }
+      .section-inner { padding: 4rem 1.25rem; }
+    }
+
+    /* ── SCROLL ANIMATIONS ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">
+    <svg class="nav-logo-icon" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M18 3 L33 30 H3 Z" fill="none" stroke="#c9a84c" stroke-width="1.5"/>
+      <path d="M18 10 L27 27 H9 Z" fill="rgba(201,168,76,0.12)" stroke="#c9a84c" stroke-width="0.75"/>
+      <line x1="10" y1="22" x2="26" y2="22" stroke="#c9a84c" stroke-width="1"/>
+    </svg>
+    <span>
+      <span class="nav-logo-text">Athena Technologies Ltd.</span>
+    </span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#risk">Risk Disclosures</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#legal">Legal</a></li>
+  </ul>
+  <button class="hamburger" onclick="openMenu()" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" onclick="closeMenu()">×</button>
+  <a href="#about" onclick="closeMenu()">About</a>
+  <a href="#services" onclick="closeMenu()">Services</a>
+  <a href="#risk" onclick="closeMenu()">Risk Disclosures</a>
+  <a href="#contact" onclick="closeMenu()">Contact</a>
+  <a href="#legal" onclick="closeMenu()">Legal</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid-lines"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Virtual Asset Service Provider · Seychelles FSA</p>
+    <h1 class="hero-title">Built for institutions<br/>that take <em>digital assets</em><br/>seriously.</h1>
+    <p class="hero-desc">We're a Seychelles-incorporated VASP run by people who understand both markets and compliance. Our focus is giving institutional partners the infrastructure, liquidity, and reliability they actually need — not promises.</p>
+    <div class="hero-cta">
+      <a href="#services" class="btn btn-primary">Our Services</a>
+      <a href="#contact" class="btn btn-outline">Get in Touch</a>
+    </div>
+  </div>
+  <div class="hero-divider">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div>
+        <p class="section-label reveal">Company Profile</p>
+        <h2 class="section-title reveal">A Partner You Can<br/>Trust in Digital Assets</h2>
+        <div class="section-divider reveal"></div>
+        <div class="about-text reveal">
+          <p>Athena Technologies Ltd. was founded by a team of technology and finance professionals who saw a gap: institutional players needed a counterpart in digital assets that could match their standards for compliance, reliability, and transparency — not just promise it.</p>
+          <p>Incorporated in Seychelles and operating under the oversight of the Financial Services Authority, we focus on cryptocurrency trading, liquidity provision, and brokerage for a select group of institutional and affiliated partners.</p>
+          <p>We keep our operations lean and our standards high. If you're looking for a VASP partner that takes its regulatory obligations as seriously as you do, we'd like to talk.</p>
+        </div>
+      </div>
+      <div class="about-stats reveal">
+        <div class="stat-card">
+          <div class="stat-value">VASP</div>
+          <div class="stat-label">Licensed Service Provider</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">FSA</div>
+          <div class="stat-label">Seychelles Regulated</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">24/7</div>
+          <div class="stat-label">Continuous Operations</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">3</div>
+          <div class="stat-label">Core Service Lines</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-inner">
+    <p class="section-label reveal">Business Activity</p>
+    <h2 class="section-title reveal">What We Do</h2>
+    <div class="section-divider reveal"></div>
+    <div class="services-grid reveal">
+      <div class="service-card">
+        <div class="service-number">01</div>
+        <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>
+        </svg>
+        <h3 class="service-title">Cryptocurrency Securities Trading</h3>
+        <p class="service-desc">We buy and sell cryptocurrency securities on behalf of our affiliated entities, using algorithmic systems and institutional-grade risk controls. Execution quality and auditability are non-negotiable for us.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-number">02</div>
+        <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>
+        </svg>
+        <h3 class="service-title">Liquidity Provision</h3>
+        <p class="service-desc">Our affiliates rely on us to keep capital and trading capacity available when they need it. We maintain the reserves and the discipline to make that a guarantee, not an aspiration.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-number">03</div>
+        <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/>
+        </svg>
+        <h3 class="service-title">Cryptocurrency Brokerage Services</h3>
+        <p class="service-desc">We facilitate digital asset trading, handle secure custody, and offer competitive fee arrangements for institutional clients. Every step is built around compliance, security, and straightforward execution.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RISK DISCLOSURES -->
+<section id="risk">
+  <div class="section-inner">
+    <p class="section-label reveal">Regulatory Compliance</p>
+    <h2 class="section-title reveal">Risk Disclosures</h2>
+    <div class="section-divider reveal"></div>
+    <p class="risk-intro reveal">These disclosures are issued in line with the requirements of the Seychelles Financial Services Authority (FSA). We want our clients to have a clear and honest picture of what engaging with virtual asset services actually involves.</p>
+    <div class="risk-grid reveal">
+      <div class="risk-item">
+        <div class="risk-item-number">4.1 — Market Risk</div>
+        <h4 class="risk-item-title">Price Volatility</h4>
+        <p class="risk-item-desc">Virtual asset prices are highly volatile and subject to rapid and significant fluctuation. The value of cryptocurrency securities may decrease substantially within short periods. Past performance is not indicative of future results.</p>
+      </div>
+      <div class="risk-item">
+        <div class="risk-item-number">4.2 — Liquidity Risk</div>
+        <h4 class="risk-item-title">Market Depth</h4>
+        <p class="risk-item-desc">Certain virtual assets may have limited market depth or trading volume, which may affect the ability to execute trades at expected prices or within desired timeframes.</p>
+      </div>
+      <div class="risk-item">
+        <div class="risk-item-number">4.3 — Regulatory Risk</div>
+        <h4 class="risk-item-title">Evolving Legal Landscape</h4>
+        <p class="risk-item-desc">The regulatory landscape for virtual assets is evolving across jurisdictions. Changes in applicable laws or regulations may affect the Company's operations, the legality of certain services, or the value of digital assets held.</p>
+      </div>
+      <div class="risk-item">
+        <div class="risk-item-number">4.4 — Counterparty Risk</div>
+        <h4 class="risk-item-title">Counterparty Default</h4>
+        <p class="risk-item-desc">Transactions involving virtual assets may be subject to the risk that a counterparty fails to fulfill its obligations. The Company employs due diligence procedures to mitigate this risk but cannot eliminate it entirely.</p>
+      </div>
+      <div class="risk-item">
+        <div class="risk-item-number">4.5 — Technology & Cybersecurity Risk</div>
+        <h4 class="risk-item-title">System Security</h4>
+        <p class="risk-item-desc">Virtual asset platforms and systems are subject to cybersecurity threats, including hacking, phishing, and technical failures. While the Company implements industry-standard security measures, no system can be guaranteed as fully secure.</p>
+      </div>
+      <div class="risk-item">
+        <div class="risk-item-number">4.6 — Custody Risk</div>
+        <h4 class="risk-item-title">Asset Custody</h4>
+        <p class="risk-item-desc">Digital assets held in custody, whether on-chain or through third-party custodians, carry risk of loss due to technical failures, private key loss, or unauthorized access. The Company maintains internal security protocols to address these risks.</p>
+      </div>
+      <div class="risk-item">
+        <div class="risk-item-number">4.7 — Operational Risk</div>
+        <h4 class="risk-item-title">Third-Party Dependencies</h4>
+        <p class="risk-item-desc">The Company's operations depend on the reliability of third-party systems, including exchanges, blockchain networks, and infrastructure providers. Disruptions to these systems may affect the Company's ability to deliver services.</p>
+      </div>
+      <div class="risk-item">
+        <div class="risk-item-number">4.8 — Concentration Risk</div>
+        <h4 class="risk-item-title">Client Concentration</h4>
+        <p class="risk-item-desc">Athena Technologies Ltd. currently serves a single institutional client (BSC). This concentration of client activity represents an operational and commercial risk if the affiliate relationship is disrupted.</p>
+      </div>
+    </div>
+    <div class="risk-footer-note reveal">
+      Before engaging with any virtual asset service, we strongly encourage clients and counterparties to take independent financial and legal advice. This isn't boilerplate — it's genuine guidance.
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="contact-grid">
+      <div class="contact-info">
+        <p class="section-label reveal">Get in Touch</p>
+        <h2 class="section-title reveal">Contact Us</h2>
+        <div class="section-divider reveal"></div>
+        <p class="reveal">We work with a select group of institutional clients and partners. If you'd like to discuss how we might work together — or if you have a compliance or regulatory question — reach out below and we'll get back to you promptly.</p>
+
+        <div class="contact-detail reveal">
+          <svg class="contact-detail-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+          </svg>
+          <div>
+            <div class="contact-detail-label">Address</div>
+            <div class="contact-detail-value">House of Francis, Room 302<br/>Ile Du Port, Mahe, Seychelles</div>
+          </div>
+        </div>
+
+        <div class="contact-detail reveal">
+          <svg class="contact-detail-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
+          </svg>
+          <div>
+            <div class="contact-detail-label">Email</div>
+            <div class="contact-detail-value" style="color: var(--muted); font-style: italic;">To be provided</div>
+          </div>
+        </div>
+
+        <div class="contact-detail reveal">
+          <svg class="contact-detail-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+          <div>
+            <div class="contact-detail-label">Phone</div>
+            <div class="contact-detail-value" style="color: var(--muted); font-style: italic;">To be provided</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <div class="contact-form" id="contactForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fname">First Name</label>
+              <input type="text" id="fname" placeholder="Jane" />
+            </div>
+            <div class="form-group">
+              <label for="lname">Last Name</label>
+              <input type="text" id="lname" placeholder="Doe" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" placeholder="jane@institution.com" />
+          </div>
+          <div class="form-group">
+            <label for="org">Organisation</label>
+            <input type="text" id="org" placeholder="Company name" />
+          </div>
+          <div class="form-group">
+            <label for="subject">Subject</label>
+            <select id="subject">
+              <option value="">Select a topic</option>
+              <option>Institutional Partnership</option>
+              <option>Liquidity Services</option>
+              <option>Brokerage Inquiry</option>
+              <option>Compliance &amp; Regulatory</option>
+              <option>General Inquiry</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" placeholder="Describe your inquiry..."></textarea>
+          </div>
+          <div class="form-submit">
+            <button class="btn btn-primary" onclick="submitForm()" style="border:none; width:100%; text-align:center; cursor:pointer;">Send Inquiry</button>
+          </div>
+          <p class="form-note">By submitting this form, you acknowledge our Privacy Policy and Terms of Service. This form is for institutional and professional enquiries only.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LEGAL -->
+<section id="legal">
+  <div class="section-inner">
+    <p class="section-label reveal">Governance</p>
+    <h2 class="section-title reveal">Terms & Legal</h2>
+    <div class="section-divider reveal"></div>
+
+    <div class="legal-tabs reveal">
+      <button class="legal-tab active" onclick="switchTab('terms', this)">Terms & Conditions</button>
+      <button class="legal-tab" onclick="switchTab('privacy', this)">Privacy Policy</button>
+    </div>
+
+    <div class="legal-content active" id="tab-terms">
+      <h3>1. Acceptance of Terms</h3>
+      <p>By accessing or using the services provided by Athena Technologies Ltd. ("the Company", "we", "us"), you agree to be bound by these Terms and Conditions. If you do not agree to these terms, you may not access or use our services.</p>
+
+      <h3>2. Nature of Services</h3>
+      <p>Athena Technologies Ltd. is a Virtual Asset Service Provider (VASP) incorporated in Seychelles. Our services include cryptocurrency securities trading, liquidity provision, and brokerage services exclusively for institutional clients and affiliated entities.</p>
+      <p>The Company does not provide services to retail clients or individuals. Access to our services is subject to eligibility assessment and the completion of know-your-customer (KYC) and anti-money-laundering (AML) procedures.</p>
+
+      <h3>3. Eligibility</h3>
+      <p>Services are available only to institutional entities, professional clients, and affiliated partners who have completed the Company's onboarding procedures. Use of this website and/or inquiry submission does not constitute a contractual relationship or service engagement.</p>
+
+      <h3>4. Regulatory Compliance</h3>
+      <p>Athena Technologies Ltd. operates under the regulatory framework of the Seychelles Financial Services Authority (FSA). All services are subject to applicable laws and regulations, including but not limited to AML/CFT requirements, virtual asset regulations, and applicable international standards.</p>
+
+      <h3>5. No Investment Advice</h3>
+      <p>Nothing on this website or communicated by the Company constitutes investment advice, financial advice, trading advice, or any other form of advice. You should consult independent advisors before making any financial decisions involving virtual assets.</p>
+
+      <h3>6. Limitation of Liability</h3>
+      <p>To the maximum extent permitted by applicable law, Athena Technologies Ltd. shall not be liable for any indirect, incidental, special, consequential, or punitive damages, including but not limited to loss of profits, data, or goodwill arising out of or in connection with use of our services.</p>
+
+      <h3>7. Amendments</h3>
+      <p>The Company reserves the right to amend these Terms and Conditions at any time. Material changes will be communicated to active clients. Continued use of our services following such amendments constitutes acceptance of the revised terms.</p>
+
+      <h3>8. Governing Law</h3>
+      <p>These Terms and Conditions shall be governed by and construed in accordance with the laws of the Republic of Seychelles. Any disputes arising under these terms shall be subject to the exclusive jurisdiction of the Seychelles courts.</p>
+    </div>
+
+    <div class="legal-content" id="tab-privacy">
+      <h3>1. Introduction</h3>
+      <p>Athena Technologies Ltd. ("we", "us", "our") is committed to protecting the privacy and personal data of our clients, counterparties, and website visitors. This Privacy Policy describes how we collect, use, and safeguard personal information.</p>
+
+      <h3>2. Information We Collect</h3>
+      <p>We may collect the following categories of personal information:</p>
+      <ul>
+        <li>Identification information: name, date of birth, nationality, government-issued identification documents</li>
+        <li>Contact information: email address, telephone number, business address</li>
+        <li>Professional information: company name, role, business type</li>
+        <li>Transaction and financial data related to services rendered</li>
+        <li>Website usage data collected via cookies and similar technologies</li>
+      </ul>
+
+      <h3>3. Purpose of Data Processing</h3>
+      <p>Personal data is collected and processed for the following purposes:</p>
+      <ul>
+        <li>Onboarding, client verification, and KYC/AML compliance</li>
+        <li>Delivery and administration of contracted services</li>
+        <li>Regulatory reporting obligations</li>
+        <li>Internal risk management and compliance monitoring</li>
+        <li>Responding to inquiries submitted through this website</li>
+      </ul>
+
+      <h3>4. Data Sharing</h3>
+      <p>We do not sell or trade personal data. We may share information with regulatory authorities as required by law, with service providers engaged in the delivery of our operations under confidentiality obligations, and with affiliated entities where necessary for service delivery.</p>
+
+      <h3>5. Data Retention</h3>
+      <p>Personal data is retained for the duration of the client relationship and thereafter for the period required by applicable laws and regulatory obligations, typically a minimum of five (5) years following the end of the client relationship.</p>
+
+      <h3>6. Your Rights</h3>
+      <p>Subject to applicable law, you may have rights to access, correct, delete, or restrict the processing of your personal data. To exercise these rights, please contact us using the details provided in the Contact section.</p>
+
+      <h3>7. Security</h3>
+      <p>We implement appropriate technical and organizational measures to protect personal data against unauthorized access, alteration, disclosure, or destruction. However, no method of transmission over the internet is entirely secure.</p>
+
+      <h3>8. Contact</h3>
+      <p>For privacy-related inquiries, please contact us at the address or email provided in the Contact section of this website.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="#hero" class="nav-logo" style="text-decoration:none;">
+        <svg width="28" height="28" viewBox="0 0 36 36" fill="none">
+          <path d="M18 3 L33 30 H3 Z" fill="none" stroke="#c9a84c" stroke-width="1.5"/>
+          <path d="M18 10 L27 27 H9 Z" fill="rgba(201,168,76,0.12)" stroke="#c9a84c" stroke-width="0.75"/>
+        </svg>
+        <span class="nav-logo-text">Athena Technologies Ltd.</span></a>
+      <p>A Seychelles-incorporated VASP run by people who understand both markets and compliance. We work with institutional partners who expect the same.</p>
+      <div class="reg-badge" style="display:inline-block; margin-top:1rem;">Seychelles FSA — VASP</div>
+    </div>
+    <div class="footer-col">
+      <h4>Navigation</h4>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#risk">Risk Disclosures</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#legal">Terms &amp; Privacy</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="#">House of Francis, Room 302</a></li>
+        <li><a href="#">Ile Du Port, Mahe, Seychelles</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Athena Technologies Ltd. All rights reserved.</p>
+    <p>Virtual Asset Service Provider · Incorporated in Seychelles</p>
+  </div>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast">Your inquiry has been submitted. We'll be in touch shortly.</div>
+
+<script>
+  // Mobile menu
+  function openMenu() { document.getElementById('mobileMenu').classList.add('open'); }
+  function closeMenu() { document.getElementById('mobileMenu').classList.remove('open'); }
+
+  // Legal tabs
+  function switchTab(tab, btn) {
+    document.querySelectorAll('.legal-content').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.legal-tab').forEach(el => el.classList.remove('active'));
+    document.getElementById('tab-' + tab).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  // Form submit (demo)
+  function submitForm() {
+    const email = document.getElementById('email').value;
+    const message = document.getElementById('message').value;
+    if (!email || !message) {
+      alert('Please fill in at least your email address and message.');
+      return;
+    }
+    showToast();
+    document.getElementById('fname').value = '';
+    document.getElementById('lname').value = '';
+    document.getElementById('email').value = '';
+    document.getElementById('org').value = '';
+    document.getElementById('subject').value = '';
+    document.getElementById('message').value = '';
+  }
+
+  function showToast() {
+    const toast = document.getElementById('toast');
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 4000);
+  }
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
